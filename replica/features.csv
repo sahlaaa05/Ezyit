@@ -1,0 +1,14 @@
+feature,area,priority,original,clone,notes
+Second header row with link pills,header,should,yes,yes,categories plus Coupons / Track order / Help from 960px
+Green hero card with large store name,home,must,yes,yes,EzyIt name in mint; basket cut-out; product card bottom right
+Perks strip under hero,home,should,yes,yes,5 perks; sideways scroll on phones
+Category tiles in pastel tones with counts,home,must,yes,yes,10 tiles; 5 tones
+Product grid of today's picks,home,must,yes,yes,On offer; 10 on desktop; 6 on phones
+Product card with wide Add to cart,cards,must,yes,yes,becomes a full-width stepper
+Produce banner,home,should,yes,yes,kept from before
+Three promo cards,home,should,yes,yes,each applies a real coupon
+Best sellers with category tabs,home,must,yes,yes,Trending near you
+New products row,home,could,yes,yes,New on EzyIt
+App download banner,home,could,yes,skip,no app; replaced with a how-it-works banner
+Footer with link columns,footer,should,yes,yes,kept from before
+Produce banner with the vegetable stack,home,should,yes,yes,owner's photo cut out; reference sentence left out

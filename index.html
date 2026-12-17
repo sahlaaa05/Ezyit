@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d662e">
+  <meta name="description" content="EzyIt: fresh groceries delivered to your door in minutes.">
+  <title>EzyIt: groceries in minutes</title>
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12.6V4a1 1 0 0 1 1-1h8.6a1 1 0 0 1 .7.3l7.4 7.4a1 1 0 0 1 0 1.4l-8.6 8.6a1 1 0 0 1-1.4 0L3.3 13.3a1 1 0 0 1-.3-.7z"/><circle cx="8" cy="8" r="1.6"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-8-4.6-8-11A4.5 4.5 0 0 1 12 6.6 4.5 4.5 0 0 1 20 9.5c0 6.4-8 11-8 11z"/></symbol>
+      <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+      <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></symbol>
+      <symbol id="i-gps" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+      <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18h2"/></symbol>
+      <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v7h14v-7M12 8v12M12 8S10.5 3.5 8 4.5 9 8 12 8zm0 0s1.5-4.5 4-3.5S15 8 12 8z"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.5 6h11v10h-11zM13.5 9.5H18l3 3.5V16h-7.5"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#view">Skip to content</a>
+
+  <div class="bar">
+    <header class="top">
+      <button class="menu-btn" data-a="openMenu" aria-label="Open menu" aria-haspopup="dialog" aria-controls="dlg-menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+      <a class="logo" href="#home" aria-label="EzyIt home"><img src="img/logo.svg" alt="EzyIt" width="96" height="28"></a>
+      <button class="where" data-a="openLoc" aria-label="Change delivery location">
+        <span class="where-eta"><svg class="ic"><use href="#i-bolt"/></svg><span id="where-eta">Delivery in minutes</span></span>
+        <span class="where-place"><span id="where-text">Set your location</span><svg class="ic"><use href="#i-down"/></svg></span>
+      </button>
+      <form class="search" role="search" data-f="search">
+        <svg class="ic"><use href="#i-search"/></svg>
+        <input class="in" id="q" type="search" placeholder="Search for milk, atta, apples…" autocomplete="off" enterkeyhint="search" aria-label="Search products" data-in="q" aria-controls="suggest" aria-expanded="false" aria-autocomplete="list">
+        <div class="suggest" id="suggest" hidden></div>
+      </form>
+    </header>
+
+    <button class="search-btn" data-a="toggleSearch" aria-label="Search" aria-expanded="false" aria-controls="q"><svg class="ic"><use href="#i-search"/></svg></button>
+
+    <nav class="nav" aria-label="Main">
+      <a href="#home" data-nav="home"><svg class="ic"><use href="#i-home"/></svg><span>Home</span></a>
+      <a href="#shop" data-nav="shop"><svg class="ic"><use href="#i-grid"/></svg><span>Shop</span></a>
+      <a href="#offers" data-nav="offers"><svg class="ic"><use href="#i-tag"/></svg><span>Offers</span></a>
+      <a href="#favourites" data-nav="favourites"><svg class="ic"><use href="#i-heart"/></svg><span>Favourites</span></a>
+      <a href="#cart" data-nav="cart"><span class="nav-ic"><svg class="ic"><use href="#i-bag"/></svg><b class="count" id="cart-count" hidden></b></span><span>Cart</span><span class="nav-total" id="cart-total" hidden></span></a>
+      <a href="#account" data-nav="account"><svg class="ic"><use href="#i-user"/></svg><span>Account</span></a>
+    </nav>
+  </div>
+
+  <main id="view" tabindex="-1"></main>
+
+  <a class="cartbar" id="cartbar" href="#cart" hidden></a>
+
+  <footer class="foot"></footer>
+
+  <dialog id="dlg-menu" class="drawer" aria-label="Menu"></dialog>
+  <dialog id="dlg-loc" aria-labelledby="loc-title"></dialog>
+  <dialog id="dlg-signin" aria-labelledby="si-title"></dialog>
+  <dialog id="dlg-size" class="sheet" aria-labelledby="sh-title"></dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

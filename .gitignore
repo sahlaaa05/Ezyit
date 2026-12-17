@@ -1,0 +1,8 @@
+# Reference images copied from other sites for layout comparison. Never shipped.
+replica/screens/
+
+# Editor and system files
+.DS_Store
+Thumbs.db
+.vscode/
+.claude/settings.local.json
