@@ -1611,6 +1611,7 @@ function drawLoc() {
         ${q ? `<button type="button" class="lc-clear" data-a="locClear" aria-label="Clear search">${ic("x")}</button>` : ""}
       </form>
       ${ui.loc.err ? `<p class="err" role="alert">${esc(ui.loc.err)}</p>` : ""}
+      ${ui.loc.help ? `<div class="lc-help">${ic("gps")}<p>${esc(ui.loc.help)}</p><button class="btn alt sm" data-a="geo">Try again</button></div>` : ""}
     </div>
     <div class="lc-body">${body}</div>
   </div>`;
@@ -1645,30 +1646,51 @@ function setLoc(a) {
   toast(`Delivering to ${a.name} in about ${a.eta} minutes`);
 }
 
+// Kerala's rough outline, used to accept a GPS position anywhere in the state
+const inKerala = (la, lo) => la >= 8.15 && la <= 12.8 && lo >= 74.85 && lo <= 77.45;
+const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
 function geo(quiet) {
-  if (!navigator.geolocation || !window.isSecureContext) {
+  ui.loc.help = "";
+  if (!window.isSecureContext) {
     if (quiet) return;
-    ui.loc.err = "Location isn't available here. Type your area instead"; keep(drawLoc); return;
+    ui.loc.err = "Current location only works on the secure (https) site. Search for your area instead"; keep(drawLoc); return;
+  }
+  if (!navigator.geolocation) {
+    if (quiet) return;
+    ui.loc.err = "This browser can't share your location. Search for your area instead"; keep(drawLoc); return;
   }
   ui.loc.busy = true; ui.loc.err = ""; keep(drawLoc);
   navigator.geolocation.getCurrentPosition(pos => {
     const { latitude: la, longitude: lo } = pos.coords;
-    const km = a => {
-      const R = 6371, r = x => x * Math.PI / 180;
-      const h = Math.sin(r(a.lat - la) / 2) ** 2 + Math.cos(r(la)) * Math.cos(r(a.lat)) * Math.sin(r(a.lng - lo) / 2) ** 2;
+    const km = x => {
+      const R = 6371, r = v => v * Math.PI / 180;
+      const h = Math.sin(r(x.lat - la) / 2) ** 2 + Math.cos(r(la)) * Math.cos(r(x.lat)) * Math.sin(r(x.lng - lo) / 2) ** 2;
       return 2 * R * Math.asin(Math.sqrt(h));
     };
-    const best = AREAS.map(a => [a, km(a)]).sort((x, y) => x[1] - y[1])[0];
+    const [best, dist] = AREAS.map(x => [x, km(x)]).sort((p, q) => p[1] - q[1])[0];
     ui.loc.busy = false;
     if (!$("#dlg-loc").open) return;
-    if (best[1] > 25) { ui.loc.err = "We only deliver in Kerala for now. Pick an area below"; keep(drawLoc); return; }
-    setLoc(best[0]);
-  }, () => {
+    if (!inKerala(la, lo)) { ui.loc.err = "You seem to be outside Kerala. We only deliver in Kerala for now, so search for a Kerala area"; keep(drawLoc); return; }
+    // Close to a listed area: use it. Further away in Kerala: deliver from the nearest store, a little slower
+    setLoc(dist <= 8 ? best : { name: `Near ${best.name}`, city: best.city, pin: best.pin, eta: best.eta + 5 });
+  }, err => {
     ui.loc.busy = false;
+    if (!$("#dlg-loc").open) return;
     // A refusal on arrival isn't an error: the shopper just picks an area instead
-    if (!quiet) ui.loc.err = "We couldn't get your location. Allow location access or type your area";
-    if ($("#dlg-loc").open) keep(drawLoc);
-  }, { timeout: 10000, maximumAge: 300000 });
+    if (quiet) { keep(drawLoc); return; }
+    if (err.code === 1) {
+      ui.loc.err = "Location access is turned off for this site";
+      ui.loc.help = isIOS()
+        ? "On iPhone: open Settings › Privacy & Security › Location Services, turn it on, then tap Safari Websites › While Using the App. Come back and tap Try again."
+        : "On Android: tap the lock or settings icon next to the web address › Permissions › Location › Allow. Also check that Location is on in your phone's quick settings. Then tap Try again.";
+    } else if (err.code === 2) {
+      ui.loc.err = "Your phone couldn't find where you are. Turn on Location (GPS) in your phone's settings and try again";
+    } else {
+      ui.loc.err = "Finding your location took too long. Move near a window or try again";
+    }
+    keep(drawLoc);
+  }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
 }
 
 /* ========== Sign-in dialog ========== */
