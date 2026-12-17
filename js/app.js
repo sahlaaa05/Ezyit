@@ -1302,6 +1302,7 @@ const ACT = {
   setLoc(b) { setLoc(AREAS[+b.dataset.i]); },
   setPin(b) { setLoc(pinArea(b.dataset.v)); },
   locCity(b) { ui.loc.city = b.dataset.v; ui.loc.err = ""; keep(drawLoc); const l = $("#dlg-loc .lc-row"); if (l) l.focus(); },
+  locBrowse() { ui.loc.browse = true; keep(drawLoc); const c = $("#dlg-loc .lc-city"); if (c) c.focus(); },
   locBack() { ui.loc.city = null; keep(drawLoc); const c = $("#dlg-loc .lc-city"); if (c) c.focus(); },
   locClear() { ui.loc.q = ""; ui.loc.err = ""; drawLoc(); $("#loc-q").focus(); },
   geo() { geo(); },
@@ -1582,6 +1583,8 @@ function drawLoc() {
     const list = AREAS.filter(a => a.city === city);
     body = `<button class="lc-back" data-a="locBack">${ic("left")}All cities</button>
       <p class="lc-label">${esc(city)} · ${plural(list.length, "area", "areas")}</p><ul class="lc-list">${list.map(a => row(a, "setLoc")).join("")}</ul>`;
+  } else if (!ui.loc.browse) {
+    body = `<button class="lc-browse" data-a="locBrowse"><span class="lc-pin">${ic("pin")}</span><span class="lc-txt"><b>Choose your city</b><small>${CITIES.length} cities across Kerala</small></span>${ic("right")}</button>`;
   } else {
     body = `<p class="lc-label">Choose your city</p>
       <div class="lc-cities">${CITIES.map(c => {
@@ -1592,9 +1595,8 @@ function drawLoc() {
   d.innerHTML = `<div class="lc">
     <div class="lc-head">
       ${first ? "" : `<button class="icon-btn lc-close" data-a="closeLoc" aria-label="Close">${ic("x")}</button>`}
-      <span class="lc-badge">${ic("pin")}</span>
       <h2 id="loc-title">${first ? "Where should we deliver?" : back ? "Welcome back" : "Change delivery location"}</h2>
-      <p>${first ? "Allow location access, or pick your area. We deliver across Kerala in 10 to 15 minutes."
+      <p>${first ? "We deliver across Kerala in 10 to 15 minutes."
         : back ? "Confirm where we should deliver today."
         : `Now delivering to <b>${esc(S.loc.name)}, ${esc(S.loc.city)}</b>`}</p>
       ${back ? `<button class="lc-saved" data-a="closeLoc">
@@ -1611,7 +1613,6 @@ function drawLoc() {
       ${ui.loc.err ? `<p class="err" role="alert">${esc(ui.loc.err)}</p>` : ""}
     </div>
     <div class="lc-body">${body}</div>
-    <p class="lc-foot">${ic("truck")}Free delivery on orders over ${rs(FEES.freeOver)}</p>
   </div>`;
 }
 
@@ -1623,7 +1624,7 @@ function openLoc(arrive) {
   if (!d.open) d.showModal();
   // On arrival, ask the browser for the location straight away, as quick-delivery apps do
   if (arrive && !S.loc) autoGeo();
-  else setTimeout(() => $("#loc-q") && $("#loc-q").focus(), 50);
+  else if (!matchMedia("(pointer: coarse)").matches) setTimeout(() => $("#loc-q") && $("#loc-q").focus(), 50);
 }
 
 // Ask for the location unless the shopper has already blocked it

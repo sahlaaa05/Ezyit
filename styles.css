@@ -2484,3 +2484,31 @@ dialog.drawer::backdrop { background: rgb(11 11 11 / .4); }
 .fx-by { font-size: 13px; color: rgb(255 255 255 / .72); }
 .fx-by b { color: var(--white); font-weight: 600; letter-spacing: .01em; }
 @media (min-width: 960px) { .fx-bottom > span:first-child { flex: 1; } .fx-by { margin-right: 24px; } }
+
+/* ========== Location: a simple sheet, like quick-delivery apps ========== */
+#dlg-loc .lc-head { padding: 22px 20px 16px; text-align: left; background: var(--white); }
+#dlg-loc .lc-head h2 { font-size: 20px; margin: 0 0 4px; padding-right: 48px; }
+#dlg-loc .lc-head > p { font-size: 14px; margin: 0 0 14px; }
+#dlg-loc .lc-close { top: 12px; right: 12px; }
+#dlg-loc .lc-saved { min-height: 60px; margin-bottom: 10px; }
+#dlg-loc .lc-gps { min-height: 48px; font-size: 15px; }
+#dlg-loc .lc-search { margin-top: 10px; }
+#dlg-loc .lc-search .in { min-height: 48px; }
+#dlg-loc .lc-body { padding: 4px 20px 16px; border-top: 1px solid var(--line); }
+.lc-browse {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; margin-top: 12px; padding: 8px 12px 8px 8px;
+  border: 1px solid var(--line); border-radius: 14px; background: var(--white); text-align: left; cursor: pointer; font-family: inherit;
+}
+.lc-browse:hover { border-color: var(--green); background: var(--pale); }
+.lc-browse > .ic:last-child { width: 18px; height: 18px; margin-left: auto; color: var(--ink-2); }
+/* Phones: a bottom sheet with a grab handle, only as tall as it needs to be */
+@media (max-width: 599px) {
+  #dlg-loc { max-height: 86vh; border-radius: 22px 22px 0 0; padding-bottom: env(safe-area-inset-bottom); }
+  #dlg-loc::before { content: ""; position: absolute; top: 8px; left: 50%; width: 40px; height: 4px; margin-left: -20px; border-radius: 999px; background: var(--line); }
+  #dlg-loc .lc-head { padding: 24px 16px 14px; }
+  #dlg-loc .lc-head h2 { font-size: 19px; }
+  #dlg-loc .lc-head > p { font-size: 13.5px; margin-bottom: 12px; }
+  #dlg-loc .lc-body { padding: 2px 16px 14px; flex: 0 1 auto; min-height: 0; }
+  #dlg-loc .lc-cities { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 599px) { #dlg-loc::before { z-index: 3; } }
